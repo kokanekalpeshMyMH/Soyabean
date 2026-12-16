@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1c1a3a; --cream:#f8f5ee; --coral:#f2a0a0; --yel:#f6c344; --line:#e4dfee;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    font-family:Montserrat,system-ui,sans-serif;color:var(--navy);
+    background:#EE99AC;
+    padding:28px 16px 40px;display:flex;justify-content:center;
+  }
+  .wrap{width:100%;max-width:460px}
+  .brand{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:1.5px;color:#fff;opacity:.95;margin:0 4px 14px}
+  .brand b{color:var(--yel)}
+  .chip{display:inline-block;background:#fff;color:var(--navy);font-weight:900;font-size:24px;line-height:1.15;
+    padding:8px 14px;border-radius:10px;box-shadow:0 8px 18px rgba(20,10,40,.25)}
+  .card{background:var(--cream);border-radius:22px;margin-top:20px;overflow:hidden;
+    box-shadow:0 18px 40px rgba(25,12,50,.35)}
+  .bar{height:10px;background:var(--coral)}
+  .inner{padding:22px 20px 24px}
+  .pol p{font-size:14px;line-height:1.6;color:#3b3758}
+  .pol p+p{margin-top:12px}
+  .pol b{color:var(--navy)}
+  .lnk{color:#5a4aa8;font-weight:800}
+  .sky{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,#565BA4 0%,#8F75B6 38%,#CF8BB7 72%,#EE99AC 100%)}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<div class="wrap">
+  <div class="brand"><?= cfg.BRAND ?> · <b>PRIVACY</b></div>
+  <div class="chip">Privacy Policy</div>
+
+  <div class="card">
+    <div class="bar"></div>
+    <div class="inner pol">
+      <p>We use your <b>name and WhatsApp number</b> only to share this guide and future free educational guides with you.
+      <? if (cfg.BROKER_NAME) { ?>
+      <b>Only if you tick the optional consultant box</b>, we will also share your details with
+      <b><?= cfg.BROKER_NAME ?>, a MahaRERA-registered property consultant (Reg. No. <?= cfg.BROKER_RERA ?>)</b>,
+      who may contact you on call or WhatsApp about properties.
+      <? } ?>
+      If you answer the optional questions after the download, we save those answers too, only to send you more relevant free guides.
+      We do not sell or share your details with anyone else.</p>
+      <p>You can <a class="lnk" href="<?= stopUrl ?>" target="_top">unsubscribe here</a> anytime, and we'll stop sending you free home-buying guides and delete your details.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

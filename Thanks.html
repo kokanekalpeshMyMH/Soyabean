@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1c1a3a; --cream:#f8f5ee; --coral:#f2a0a0; --coral-d:#e9797b;
+    --yel:#f6c344; --green:#36c27a; --red:#e5484d; --muted:#6f6a86; --line:#e4dfee;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    font-family:Montserrat,system-ui,sans-serif;color:var(--navy);
+    background:#EE99AC;
+    padding:28px 16px 40px;display:flex;justify-content:center;
+  }
+  .wrap{width:100%;max-width:460px}
+  .brand{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:1.5px;color:#fff;opacity:.95;margin:0 4px 14px}
+  .brand b{color:var(--yel)}
+  .chip{display:inline-block;background:#fff;color:var(--navy);font-weight:900;font-size:24px;line-height:1.15;
+    padding:8px 14px;border-radius:10px;box-shadow:0 8px 18px rgba(20,10,40,.25)}
+  .chip.y{background:var(--yel);margin-top:8px}
+  .card{background:var(--cream);border-radius:22px;margin-top:20px;overflow:hidden;
+    box-shadow:0 18px 40px rgba(25,12,50,.35)}
+  .bar{height:10px;background:var(--coral)}
+  .inner{padding:22px 20px 24px}
+  button{margin-top:22px;width:100%;border:0;border-radius:14px;background:var(--yel);color:var(--navy);
+    font:900 18px Montserrat,sans-serif;padding:16px;cursor:pointer;box-shadow:0 10px 22px rgba(120,80,0,.25)}
+  .fine{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:16px;text-align:center}
+  .done{text-align:center;padding:10px 4px 6px}
+  .tick{width:64px;height:64px;border-radius:18px;background:var(--green);margin:4px auto 14px;display:grid;place-items:center}
+  .done h2{font-weight:900;font-size:26px}
+  .done p{margin-top:8px;font-weight:600;color:#3b3758}
+  a.dl{display:block;margin-top:20px;text-decoration:none;background:var(--navy);color:#fff;font-weight:900;font-size:18px;
+    padding:16px;border-radius:14px}
+  .ask{margin-top:24px;padding-top:18px;border-top:2px dashed var(--line)}
+  .ask .q{font-weight:800;font-size:16px;color:var(--navy)}
+  .two{display:flex;gap:10px;margin-top:12px}
+  .two .opt-b{margin-top:0;flex:1;padding:13px;font-size:16px;box-shadow:none}
+  .grid4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .grid4 .opt-b{margin-top:0;padding:13px;font-size:16px;box-shadow:none}
+  .two .ghost,.grid4 .ghost{background:#fff;border:2px solid var(--line)}
+  .ask .q2{margin-top:24px}
+  .opt-b.sel{background:var(--yel);border-color:var(--yel)}
+  .done .thanks{margin-top:20px;font-weight:700;color:var(--green)}
+  .hidden{display:none}
+  .sky{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,#565BA4 0%,#8F75B6 38%,#CF8BB7 72%,#EE99AC 100%)}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<div class="wrap">
+  <div class="brand"><?= cfg.BRAND ?> · <b>FREE GUIDE</b></div>
+  <div class="chip"><?= cfg.GUIDE_TITLE ?></div><br>
+  <div class="chip y">FREE DOWNLOAD</div>
+
+  <div class="card">
+    <div class="bar"></div>
+    <div class="inner">
+      <div class="done" id="done">
+        <div class="tick"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h2>Thank you!</h2>
+        <p>Your guide is ready.</p>
+        <a class="dl" id="dl" href="<?= cfg.PDF_URL ?>" target="_blank" rel="noopener">Download the PDF</a>
+        <div class="ask" id="ask">
+          <p class="q">Planning to buy a home in the next 6 months?</p>
+          <div class="two">
+            <button type="button" class="opt-b ghost" data-q="Buying in 6 months?" data-a="Yes">Yes</button>
+            <button type="button" class="opt-b ghost" data-q="Buying in 6 months?" data-a="Not now">Not now</button>
+          </div>
+          <p class="q q2">What are you looking for?</p>
+          <div class="grid4">
+            <button type="button" class="opt-b ghost" data-q="Looking for" data-a="1 BHK">1 BHK</button>
+            <button type="button" class="opt-b ghost" data-q="Looking for" data-a="2 BHK">2 BHK</button>
+            <button type="button" class="opt-b ghost" data-q="Looking for" data-a="3 BHK">3 BHK</button>
+            <button type="button" class="opt-b ghost" data-q="Looking for" data-a="Just learning">Just learning</button>
+          </div>
+          <p class="q q2">Which area do you prefer?</p>
+          <div class="grid4">
+            <button type="button" class="opt-b ghost" data-q="Preferred area" data-a="Mira-Bhayandar">Mira-Bhayandar</button>
+            <button type="button" class="opt-b ghost" data-q="Preferred area" data-a="Vasai-Virar">Vasai-Virar</button>
+            <button type="button" class="opt-b ghost" data-q="Preferred area" data-a="Mumbai Suburbs">Mumbai Suburbs</button>
+            <button type="button" class="opt-b ghost" data-q="Preferred area" data-a="Other">Other</button>
+          </div>
+          <p class="fine">Optional. Helps us send you the right guides. We don't share this with anyone.</p>
+        </div>
+        <p class="thanks hidden" id="thx">Thanks! We'll keep the next free guides relevant for you.</p>
+        <p class="fine">Follow us on Instagram for more insider home-buying knowledge.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  var $ = function(id){ return document.getElementById(id); };
+  var ref = '<?= ref ?>';
+  var answered = {};
+  Array.prototype.forEach.call(document.querySelectorAll('.opt-b'), function(b){
+    b.addEventListener('click', function(){
+      var q = b.getAttribute('data-q'), a = b.getAttribute('data-a');
+      if (answered[q] === a) return;
+      Array.prototype.forEach.call(document.querySelectorAll('.opt-b[data-q="' + q + '"]'), function(o){ o.classList.remove('sel'); });
+      b.classList.add('sel'); answered[q] = a;
+      if (ref) google.script.run.markIntent(ref, q, a);
+      if (answered['Buying in 6 months?'] && answered['Looking for'] && answered['Preferred area']) $('thx').classList.remove('hidden');
+    });
+  });
+</script>
+</body>
+</html>

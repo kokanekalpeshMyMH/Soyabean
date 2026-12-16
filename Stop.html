@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1c1a3a; --cream:#f8f5ee; --coral:#f2a0a0; --yel:#f6c344; --green:#36c27a; --red:#e5484d; --line:#e4dfee;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    font-family:Montserrat,system-ui,sans-serif;color:var(--navy);
+    background:#EE99AC;
+    padding:28px 16px 40px;display:flex;justify-content:center;
+  }
+  .wrap{width:100%;max-width:460px}
+  .brand{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:1.5px;color:#fff;opacity:.95;margin:0 4px 14px}
+  .brand b{color:var(--yel)}
+  .chip{display:inline-block;background:#fff;color:var(--navy);font-weight:900;font-size:24px;line-height:1.15;
+    padding:8px 14px;border-radius:10px;box-shadow:0 8px 18px rgba(20,10,40,.25)}
+  .card{background:var(--cream);border-radius:22px;margin-top:20px;overflow:hidden;
+    box-shadow:0 18px 40px rgba(25,12,50,.35)}
+  .bar{height:10px;background:var(--coral)}
+  .inner{padding:22px 20px 24px}
+  .lead{font-weight:700;font-size:17px;margin-bottom:14px}
+  label.f{display:block;font-weight:800;font-size:14px;margin:18px 0 7px}
+  input[type=tel]{
+    width:100%;font:600 16px Montserrat,sans-serif;color:var(--navy);background:#fff;
+    border:2px solid var(--line);border-radius:12px;padding:13px 14px;outline:none;-webkit-appearance:none;appearance:none}
+  input:focus{border-color:#8F75B6}
+  .phone{display:flex;align-items:stretch;gap:8px}
+  .phone span{display:flex;align-items:center;padding:0 12px;background:#efeaf7;border-radius:12px;font-weight:800}
+  .err{color:var(--red);font-size:12.5px;font-weight:700;margin-top:6px;min-height:0}
+  button{margin-top:22px;width:100%;border:0;border-radius:14px;background:var(--yel);color:var(--navy);
+    font:900 18px Montserrat,sans-serif;padding:16px;cursor:pointer;box-shadow:0 10px 22px rgba(120,80,0,.25)}
+  button:disabled{opacity:.6;cursor:wait}
+  .done{text-align:center;padding:10px 4px 6px}
+  .tick{width:64px;height:64px;border-radius:18px;background:var(--green);margin:4px auto 14px;display:grid;place-items:center}
+  .done h2{font-weight:900;font-size:26px}
+  .done p{margin-top:8px;font-weight:600;color:#3b3758}
+  .hidden{display:none}
+  .sky{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,#565BA4 0%,#8F75B6 38%,#CF8BB7 72%,#EE99AC 100%)}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<div class="wrap">
+  <div class="brand"><?= cfg.BRAND ?> · <b>UNSUBSCRIBE</b></div>
+  <div class="chip">Stop free guides</div>
+
+  <div class="card">
+    <div class="bar"></div>
+    <div class="inner">
+      <form id="f" novalidate>
+        <p class="lead">Enter the WhatsApp number you used on our form. We'll stop sending you guides and delete your details.</p>
+        <label class="f" for="phone">WhatsApp number</label>
+        <div class="phone"><span>+91</span>
+          <input type="tel" id="phone" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit number">
+        </div>
+        <div class="err" id="e-phone"></div>
+        <button type="submit" id="go">Unsubscribe &amp; delete my details</button>
+      </form>
+      <div class="done hidden" id="done">
+        <div class="tick"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h2>Done</h2>
+        <p>If your number was on our list, it has been deleted. You won't get any more guides from us.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  var $ = function(id){ return document.getElementById(id); };
+  var phone = $('phone');
+  phone.addEventListener('input', function(){ phone.value = phone.value.replace(/\D/g,'').slice(0,10); });
+  $('f').addEventListener('submit', function(e){
+    e.preventDefault();
+    var ph = phone.value.trim(); $('e-phone').textContent = '';
+    if (!/^[6-9]\d{9}$/.test(ph)) { $('e-phone').textContent = 'Please enter a valid 10-digit mobile number.'; return; }
+    var btn = $('go'); btn.disabled = true; btn.textContent = 'Please wait…';
+    google.script.run
+      .withSuccessHandler(function(){ $('f').classList.add('hidden'); $('done').classList.remove('hidden'); })
+      .withFailureHandler(function(err){ btn.disabled = false; btn.textContent = 'Unsubscribe & delete my details';
+        $('e-phone').textContent = (err && err.message) ? err.message : 'Something went wrong. Please try again.'; })
+      .unsubscribe(ph);
+  });
+</script>
+</body>
+</html>
